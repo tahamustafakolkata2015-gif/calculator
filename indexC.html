@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>Calculator+</title>
+  <link rel="stylesheet" href="styleC.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/13.2.0/math.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/nerdamer.core.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Algebra.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Calculus.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nerdamer/1.1.13/Solve.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/nerdamer.core.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Algebra.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Calculus.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/Solve.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-label="Calculator icon"><span class="brand-glyph">▦</span></div>
+      <div><strong>Calculator<span class="accent">+</span></strong><small>MATHEMATICS WORKSPACE</small></div>
+    </div>
+    <div class="top-actions">
+      <span class="engine-status"><i></i> Math engine</span>
+      <button class="icon-button" id="themeBtn" title="Toggle theme">◐</button>
+      <button class="icon-button" id="historyBtn" title="Calculation history">↶</button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-heading">WORKSPACES</div>
+      <div id="workspaceNav"></div>
+      <div class="sidebar-footer">
+        <div class="engine-card"><span class="engine-dot"></span><div><b>Ready to calculate</b><small>Symbolic + numerical tools</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="mobile-workspace">
+        <label for="mobileWorkspace">WORKSPACE</label>
+        <select id="mobileWorkspace"></select>
+      </div>
+      <section class="workspace-heading">
+        <div><div class="eyebrow" id="workspaceGroup">GENERAL</div><h1 id="workspaceTitle">Calculator</h1><p id="workspaceDescription">A powerful space for everyday and scientific calculations.</p></div>
+        <div class="heading-actions">
+          <button class="soft-button" id="clearWorkspace">Clear workspace</button>
+          <button class="primary-button" id="saveResult">＋ Save result</button>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <div class="work-panel" id="workPanel"></div>
+        <aside class="result-panel">
+          <div class="panel-top"><div><span class="eyebrow">OUTPUT</span><h2>Result</h2></div><button class="icon-button small" id="copyResult" title="Copy result">⧉</button></div>
+          <div class="result-display" id="resultDisplay"><span class="result-placeholder">Your result will appear here.</span></div>
+          <div class="result-meta" id="resultMeta">Waiting for an operation</div>
+          <div class="result-actions">
+            <button class="soft-button full" id="sendToInput">Use result in expression ↗</button>
+            <button class="soft-button full" id="copySteps">Copy result + steps</button>
+          </div>
+          <div class="steps-area"><div class="steps-title">WORKING / DETAILS</div><div id="stepsDisplay">Operations and explanations will be shown here.</div></div>
+        </aside>
+      </section>
+
+      <section class="history-strip">
+        <div class="history-heading"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Calculation history</h3></div><button class="text-button" id="clearHistory">Clear history</button></div>
+        <div id="historyList" class="history-list"><span class="muted">Your recent calculations will appear here.</span></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="appC.js"></script>
+</body>
+</html>
